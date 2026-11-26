@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DIM_PRODUCT", "Segmentation Profile", "Clustering Evaluation", "K-Means Stability", "Customer Intelligence Customers", "Reorder Validation Results", "Reorder Held-out Test", "Reorder Test Outcomes", "Basket Association Rules", "Basket Algorithm Benchmark"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_PRODUCT
+ref table 'Segmentation Profile'
+ref table 'Clustering Evaluation'
+ref table 'K-Means Stability'
+ref table 'Customer Intelligence Customers'
+ref table 'Reorder Validation Results'
+ref table 'Reorder Held-out Test'
+ref table 'Reorder Test Outcomes'
+ref table 'Basket Association Rules'
+ref table 'Basket Algorithm Benchmark'
+
+ref cultureInfo en-IN
+

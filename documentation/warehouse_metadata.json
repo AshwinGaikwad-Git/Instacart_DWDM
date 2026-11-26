@@ -1,0 +1,1630 @@
+{
+  "database": "INSTACART_JURY_DW",
+  "verification": "live_read_only",
+  "collected_at_utc": "2026-11-22T19:58:15.589248+00:00",
+  "schemas": {
+    "RAW": {
+      "visible": true,
+      "objects": [
+        {
+          "name": "AISLES",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AISLE",
+              "ordinal_position": 2,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            }
+          ]
+        },
+        {
+          "name": "DEPARTMENTS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT",
+              "ordinal_position": 2,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            }
+          ]
+        },
+        {
+          "name": "ORDERS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "EVAL_SET",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 20
+            },
+            {
+              "column_name": "ORDER_NUMBER",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDER_DOW",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDER_HOUR_OF_DAY",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DAYS_SINCE_PRIOR_ORDER",
+              "ordinal_position": 7,
+              "data_type": "FLOAT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "ORDER_PRODUCTS_PRIOR",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ADD_TO_CART_ORDER",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "REORDERED",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "ORDER_PRODUCTS_TRAIN",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ADD_TO_CART_ORDER",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "REORDERED",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "PRODUCTS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_NAME",
+              "ordinal_position": 2,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            },
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        }
+      ]
+    },
+    "DW": {
+      "visible": true,
+      "objects": [
+        {
+          "name": "DIM_CUSTOMER",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "DIM_ORDER",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "EVAL_SET",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 20
+            },
+            {
+              "column_name": "ORDER_NUMBER",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDER_DOW",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDER_HOUR_OF_DAY",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DAYS_SINCE_PRIOR_ORDER",
+              "ordinal_position": 7,
+              "data_type": "FLOAT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "DIM_PRODUCT",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_NAME",
+              "ordinal_position": 2,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            },
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AISLE_NAME",
+              "ordinal_position": 4,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            },
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT_NAME",
+              "ordinal_position": 6,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            }
+          ]
+        },
+        {
+          "name": "FACT_ORDER_ITEMS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ADD_TO_CART_ORDER",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "REORDERED",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DATA_SOURCE",
+              "ordinal_position": 5,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 5
+            }
+          ]
+        }
+      ]
+    },
+    "ANALYTICS": {
+      "visible": true,
+      "objects": [
+        {
+          "name": "CLASSIFICATION_READY",
+          "type": "VIEW",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DATASET_SPLIT",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 10
+            },
+            {
+              "column_name": "USER_PRODUCT_PURCHASE_COUNT",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_CART_POSITION",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "FIRST_PURCHASE_ORDER",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "LAST_PURCHASE_ORDER",
+              "ordinal_position": 7,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ORDERS",
+              "ordinal_position": 8,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ITEMS",
+              "ordinal_position": 9,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_REORDER_RATE",
+              "ordinal_position": 10,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_TOTAL_PURCHASES",
+              "ordinal_position": 11,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_REORDER_RATE",
+              "ordinal_position": 12,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 38,
+              "numeric_scale": 12,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_HISTORY_MISSING",
+              "ordinal_position": 13,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 14,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 15,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDERS_SINCE_LAST_PURCHASE",
+              "ordinal_position": 16,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 11,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_FREQUENCY",
+              "ordinal_position": 17,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 24,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TARGET_REORDERED",
+              "ordinal_position": 18,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "CLASSIFICATION_SAMPLE",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DATASET_SPLIT",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 10
+            },
+            {
+              "column_name": "USER_PRODUCT_PURCHASE_COUNT",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_CART_POSITION",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "FIRST_PURCHASE_ORDER",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "LAST_PURCHASE_ORDER",
+              "ordinal_position": 7,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ORDERS",
+              "ordinal_position": 8,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ITEMS",
+              "ordinal_position": 9,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_REORDER_RATE",
+              "ordinal_position": 10,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_TOTAL_PURCHASES",
+              "ordinal_position": 11,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_REORDER_RATE",
+              "ordinal_position": 12,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 38,
+              "numeric_scale": 12,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_HISTORY_MISSING",
+              "ordinal_position": 13,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 14,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 15,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDERS_SINCE_LAST_PURCHASE",
+              "ordinal_position": 16,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 11,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_FREQUENCY",
+              "ordinal_position": 17,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 24,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TARGET_REORDERED",
+              "ordinal_position": 18,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "CUSTOMER_BEHAVIOR_FEATURES",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_ORDERS",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_ITEMS",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "UNIQUE_PRODUCTS",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "REORDER_RATIO",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_BASKET_SIZE",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 24,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_DAYS_BETWEEN_ORDERS",
+              "ordinal_position": 7,
+              "data_type": "FLOAT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_ORDER_HOUR",
+              "ordinal_position": 8,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "CUSTOMER_CLUSTERING_SAMPLE",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_ORDERS",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_ITEMS",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "UNIQUE_PRODUCTS",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "REORDER_RATIO",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_BASKET_SIZE",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 24,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_DAYS_BETWEEN_ORDERS",
+              "ordinal_position": 7,
+              "data_type": "FLOAT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_ORDER_HOUR",
+              "ordinal_position": 8,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "CUSTOMER_DATA_SPLITS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DATASET_SPLIT",
+              "ordinal_position": 2,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 10
+            }
+          ]
+        },
+        {
+          "name": "MARKET_BASKET_EXPORT",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_NAME",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            }
+          ]
+        },
+        {
+          "name": "MARKET_BASKET_SAMPLE",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "ORDER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_NAME",
+              "ordinal_position": 3,
+              "data_type": "TEXT",
+              "is_nullable": "YES",
+              "numeric_precision": null,
+              "numeric_scale": null,
+              "character_maximum_length": 255
+            }
+          ]
+        },
+        {
+          "name": "REORDER_CANDIDATES",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_PURCHASE_COUNT",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "LAST_PURCHASE_ORDER",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "FIRST_PURCHASE_ORDER",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_CART_POSITION",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "REORDER_FEATURES",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_PURCHASE_COUNT",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_CART_POSITION",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "FIRST_PURCHASE_ORDER",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "LAST_PURCHASE_ORDER",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ORDERS",
+              "ordinal_position": 7,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TOTAL_PRIOR_ITEMS",
+              "ordinal_position": 8,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_REORDER_RATE",
+              "ordinal_position": 9,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_TOTAL_PURCHASES",
+              "ordinal_position": 10,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_REORDER_RATE",
+              "ordinal_position": 11,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AISLE_ID",
+              "ordinal_position": 12,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "DEPARTMENT_ID",
+              "ordinal_position": 13,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "ORDERS_SINCE_LAST_PURCHASE",
+              "ordinal_position": 14,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 11,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_FREQUENCY",
+              "ordinal_position": 15,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 24,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TARGET_REORDERED",
+              "ordinal_position": 16,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "REORDER_LABELS",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "USER_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "USER_PRODUCT_PURCHASE_COUNT",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "LAST_PURCHASE_ORDER",
+              "ordinal_position": 4,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "FIRST_PURCHASE_ORDER",
+              "ordinal_position": 5,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "AVG_CART_POSITION",
+              "ordinal_position": 6,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 28,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "TARGET_REORDERED",
+              "ordinal_position": 7,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 1,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            }
+          ]
+        },
+        {
+          "name": "TRAIN_PRODUCT_HISTORY",
+          "type": "BASE TABLE",
+          "columns": [
+            {
+              "column_name": "PRODUCT_ID",
+              "ordinal_position": 1,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 10,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_TOTAL_PURCHASES",
+              "ordinal_position": 2,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 18,
+              "numeric_scale": 0,
+              "character_maximum_length": null
+            },
+            {
+              "column_name": "PRODUCT_REORDER_RATE",
+              "ordinal_position": 3,
+              "data_type": "NUMBER",
+              "is_nullable": "YES",
+              "numeric_precision": 19,
+              "numeric_scale": 6,
+              "character_maximum_length": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dw_tables": {
+    "FACT_ORDER_ITEMS": {
+      "status": "verified",
+      "row_count": 33819106,
+      "columns": [
+        {
+          "column_name": "ORDER_ID",
+          "ordinal_position": 1,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "PRODUCT_ID",
+          "ordinal_position": 2,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "ADD_TO_CART_ORDER",
+          "ordinal_position": 3,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "REORDERED",
+          "ordinal_position": 4,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 1,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "DATA_SOURCE",
+          "ordinal_position": 5,
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": 5
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": []
+    },
+    "DIM_CUSTOMER": {
+      "status": "verified",
+      "row_count": 206209,
+      "columns": [
+        {
+          "column_name": "USER_ID",
+          "ordinal_position": 1,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": []
+    },
+    "DIM_ORDER": {
+      "status": "verified",
+      "row_count": 3421083,
+      "columns": [
+        {
+          "column_name": "ORDER_ID",
+          "ordinal_position": 1,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "USER_ID",
+          "ordinal_position": 2,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "EVAL_SET",
+          "ordinal_position": 3,
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": 20
+        },
+        {
+          "column_name": "ORDER_NUMBER",
+          "ordinal_position": 4,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "ORDER_DOW",
+          "ordinal_position": 5,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "ORDER_HOUR_OF_DAY",
+          "ordinal_position": 6,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "DAYS_SINCE_PRIOR_ORDER",
+          "ordinal_position": 7,
+          "data_type": "FLOAT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": null
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": []
+    },
+    "DIM_PRODUCT": {
+      "status": "verified",
+      "row_count": 49688,
+      "columns": [
+        {
+          "column_name": "PRODUCT_ID",
+          "ordinal_position": 1,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "PRODUCT_NAME",
+          "ordinal_position": 2,
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": 255
+        },
+        {
+          "column_name": "AISLE_ID",
+          "ordinal_position": 3,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "AISLE_NAME",
+          "ordinal_position": 4,
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": 255
+        },
+        {
+          "column_name": "DEPARTMENT_ID",
+          "ordinal_position": 5,
+          "data_type": "NUMBER",
+          "is_nullable": "YES",
+          "numeric_precision": 10,
+          "numeric_scale": 0,
+          "character_maximum_length": null
+        },
+        {
+          "column_name": "DEPARTMENT_NAME",
+          "ordinal_position": 6,
+          "data_type": "TEXT",
+          "is_nullable": "YES",
+          "numeric_precision": null,
+          "numeric_scale": null,
+          "character_maximum_length": 255
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": []
+    }
+  },
+  "power_bi_mapping": {
+    "source": "INSTACART_JURY_DW.DW.DIM_PRODUCT",
+    "columns": [
+      {
+        "name": "PRODUCT_ID",
+        "power_bi_type": "double"
+      },
+      {
+        "name": "PRODUCT_NAME",
+        "power_bi_type": "string"
+      },
+      {
+        "name": "AISLE_ID",
+        "power_bi_type": "double"
+      },
+      {
+        "name": "AISLE_NAME",
+        "power_bi_type": "string"
+      },
+      {
+        "name": "DEPARTMENT_ID",
+        "power_bi_type": "double"
+      },
+      {
+        "name": "DEPARTMENT_NAME",
+        "power_bi_type": "string"
+      }
+    ]
+  },
+  "sql_files": [],
+  "joins": [
+    {
+      "from_table": "FACT_ORDER_ITEMS",
+      "from_column": "ORDER_ID",
+      "to_table": "DIM_ORDER",
+      "to_column": "ORDER_ID",
+      "to_schema": "DW",
+      "to_database": "INSTACART_JURY_DW",
+      "kind": "data-validated logical join",
+      "null_fact_rows": 0,
+      "unmatched_non_null": 0
+    },
+    {
+      "from_table": "FACT_ORDER_ITEMS",
+      "from_column": "PRODUCT_ID",
+      "to_table": "DIM_PRODUCT",
+      "to_column": "PRODUCT_ID",
+      "to_schema": "DW",
+      "to_database": "INSTACART_JURY_DW",
+      "kind": "data-validated logical join",
+      "null_fact_rows": 0,
+      "unmatched_non_null": 0
+    }
+  ],
+  "grain_checks": [
+    {
+      "columns": [
+        "ORDER_ID",
+        "PRODUCT_ID"
+      ],
+      "pairs": 33819106,
+      "total_rows": 33819106,
+      "null_rows": 0
+    }
+  ],
+  "grain": "One row per (ORDER_ID, PRODUCT_ID), verified by data uniqueness and null checks.",
+  "schema_type": "Schema type unverified for the four-table scope.",
+  "issues": [
+    "ACCOUNTADMIN has broad account privileges. This collector runs only SELECT, SHOW and DESCRIBE.",
+    "No project SQL scripts found; inferred joins were checked against data where possible."
+  ]
+}

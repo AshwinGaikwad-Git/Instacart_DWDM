@@ -1,0 +1,22 @@
+{
+    "model": "XGBoost",
+    "threshold": 0.7370116114616394,
+    "test_records": 64718,
+    "metrics": {
+        "accuracy": 0.8770821100775673,
+        "precision": 0.403459747172322,
+        "recall": 0.4661746617466175,
+        "f1_score": 0.432555817105357,
+        "average_precision": 0.41095198938205857
+    },
+    "confusion_matrix": [
+        [
+            53731,
+            4483
+        ],
+        [
+            3472,
+            3032
+        ]
+    ]
+}

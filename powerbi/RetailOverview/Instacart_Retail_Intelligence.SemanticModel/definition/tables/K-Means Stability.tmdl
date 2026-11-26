@@ -1,0 +1,33 @@
+/// Snapshot of results/comparison/kmeans_stability.csv.
+table 'K-Means Stability'
+	lineageTag: 8fcb7402-6a44-40b6-8ca0-6d606b3872a1
+
+	column Seed
+		dataType: string
+		lineageTag: b65ac4fe-f67a-4f44-a1f9-900460e55de6
+		summarizeBy: none
+		sourceColumn: seed
+
+	column 'Adjusted Rand Index'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: d5eaf8b5-9596-4740-a392-ecb3cb228c78
+		summarizeBy: none
+		sourceColumn: adjusted_rand_index
+
+	partition 'K-Means Stability' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [seed = text, adjusted_rand_index = number], {
+				        {"0", 1.0},
+				        {"7", 0.9973336449168386},
+				        {"21", 1.0},
+				        {"42", 1.0},
+				        {"99", 1.0}
+				    })
+				in
+				    Rows
+
+	annotation PBI_ResultType = Table
+

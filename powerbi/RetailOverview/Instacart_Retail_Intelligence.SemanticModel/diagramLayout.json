@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852,
+            "y": 38
+          },
+          "nodeIndex": "DIM_PRODUCT",
+          "nodeLineageTag": "ee5d1482-4dce-4bd2-9c49-af76d5192cba",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 38
+          },
+          "nodeIndex": "Clustering Evaluation",
+          "nodeLineageTag": "319ce842-fb5f-4e1a-a4f1-4ed05b267481",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 86
+          },
+          "nodeIndex": "K-Means Stability",
+          "nodeLineageTag": "8fcb7402-6a44-40b6-8ca0-6d606b3872a1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 2
+          },
+          "nodeIndex": "Segmentation Profile",
+          "nodeLineageTag": "3bae501d-9678-4b86-9391-22d933ea17ab",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 0
+          },
+          "nodeIndex": "Customer Intelligence Customers",
+          "nodeLineageTag": "acd91b77-9281-5a41-aef6-620c159d7b12",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 0
+          },
+          "nodeIndex": "Reorder Held-out Test",
+          "nodeLineageTag": "2943c2da-8cb4-5e51-ac94-9c4ba864d72a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 38
+          },
+          "nodeIndex": "Reorder Test Outcomes",
+          "nodeLineageTag": "5955838d-afd9-5dc5-b5e3-dc8ba7515f6d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 74
+          },
+          "nodeIndex": "Reorder Validation Results",
+          "nodeLineageTag": "2c363f6a-350b-533b-a135-138e6f49a3ed",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 50
+          },
+          "nodeIndex": "Basket Algorithm Benchmark",
+          "nodeLineageTag": "00eb3f00-0216-5eb1-85a9-15c04b57eb9a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 0
+          },
+          "nodeIndex": "Basket Association Rules",
+          "nodeLineageTag": "34825645-8d14-574a-8783-6143697589b6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

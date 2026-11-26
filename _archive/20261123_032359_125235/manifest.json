@@ -1,0 +1,60 @@
+{
+  "project": "Instacart_DWDM",
+  "created_local": "2026-11-23T03:23:59",
+  "files": [
+    {
+      "original_path": "documentation/Instacart_DWDM_Presentation_Preview.pdf",
+      "archive_path": "documentation/Instacart_DWDM_Presentation_Preview.pdf",
+      "bytes": 1826753,
+      "sha256": "25a58e088b36bf0bcfcf30bb95543b7ee9befe521456b231b4adc0490f6aab50"
+    },
+    {
+      "original_path": "powerbi/backups/customer-intelligence-before-20261122-213736.zip",
+      "archive_path": "powerbi/backups/customer-intelligence-before-20261122-213736.zip",
+      "bytes": 1873231,
+      "sha256": "ee09e15cb838ee2256166342313926de5dc38fb847161f2a00865641bc1fd746"
+    },
+    {
+      "original_path": "powerbi/backups/customer-segmentation-before-20261122-201113-159807.zip",
+      "archive_path": "powerbi/backups/customer-segmentation-before-20261122-201113-159807.zip",
+      "bytes": 1828718,
+      "sha256": "3d28af521f96afd125a451270dd52c7071af7cb78df56853ec8071655c9adc4c"
+    },
+    {
+      "original_path": "powerbi/backups/customer-segmentation-before-refresh-20261122-202905.zip",
+      "archive_path": "powerbi/backups/customer-segmentation-before-refresh-20261122-202905.zip",
+      "bytes": 1844570,
+      "sha256": "f42ec602ebbd89b559d5ab13965c2211d01daa2b54f61d3f33269ffdb95587fd"
+    },
+    {
+      "original_path": "powerbi/backups/duplicate-measure-before-20261122-214545.zip",
+      "archive_path": "powerbi/backups/duplicate-measure-before-20261122-214545.zip",
+      "bytes": 2036376,
+      "sha256": "85d446282d31e34f681e648bfe6305da76d9b80696eb1b649cb9a146092886ee"
+    },
+    {
+      "original_path": "powerbi/backups/market-basket-before-20261122-220620.zip",
+      "archive_path": "powerbi/backups/market-basket-before-20261122-220620.zip",
+      "bytes": 2545544,
+      "sha256": "132f5b4ef3a19e2ab3de484b5ce93f8a0fe9b8e115902440b3d3c9d1f3d0cfe1"
+    },
+    {
+      "original_path": "powerbi/backups/premium-redesign-before-20261122-203807.zip",
+      "archive_path": "powerbi/backups/premium-redesign-before-20261122-203807.zip",
+      "bytes": 1864196,
+      "sha256": "f8cbd76206bfbb034a1ed9e0e87d847e5425568b5c2da4550a3da11865ce4e8e"
+    },
+    {
+      "original_path": "powerbi/backups/reorder-prediction-before-20261122-215532.zip",
+      "archive_path": "powerbi/backups/reorder-prediction-before-20261122-215532.zip",
+      "bytes": 2506903,
+      "sha256": "36377aee2125bc903415287e72ee7c257f8d2989962fb2b7e38abdd74aa87539"
+    },
+    {
+      "original_path": "powerbi/backups/retail-overview-before-20261122-200225-530157.zip",
+      "archive_path": "powerbi/backups/retail-overview-before-20261122-200225-530157.zip",
+      "bytes": 1826152,
+      "sha256": "7c714e72c52936dbcbb7afead5a6882679676fe8a269efd9e1640edd7e1b459a"
+    }
+  ]
+}

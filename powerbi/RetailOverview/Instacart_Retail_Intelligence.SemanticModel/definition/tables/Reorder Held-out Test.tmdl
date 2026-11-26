@@ -1,0 +1,87 @@
+/// Independent XGBoost test summary from results/classification/final_test_metrics.json.
+table 'Reorder Held-out Test'
+	lineageTag: 2943c2da-8cb4-5e51-ac94-9c4ba864d72a
+
+	measure 'Reorder Selected Model' = SELECTEDVALUE('Reorder Held-out Test'[Selected Model])
+		lineageTag: 7eba8e46-fa2c-580e-9d19-57f09d8bbd90
+
+	measure 'Reorder Test Accuracy' = SELECTEDVALUE('Reorder Held-out Test'[Accuracy])
+		formatString: 0.00%
+		lineageTag: 259644b9-34a4-5f84-bfdf-15065ad557c1
+
+	measure 'Reorder Test F1' = SELECTEDVALUE('Reorder Held-out Test'[F1 Score])
+		formatString: 0.00%
+		lineageTag: 84d6bbfa-9e48-5478-a7aa-d6d165912b66
+
+	measure 'Reorder Test Average Precision' = SELECTEDVALUE('Reorder Held-out Test'[Average Precision])
+		formatString: 0.00%
+		lineageTag: 182e0042-9ea2-5810-b96a-93ea0b322cf2
+
+	column 'Selected Model'
+		dataType: string
+		lineageTag: ae2cd603-a384-57e3-ad30-a55641e7aa75
+		summarizeBy: none
+		sourceColumn: Selected Model
+
+	column Accuracy
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 319416ff-b96a-5772-8b18-89cf4e8e35e4
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column 'F1 Score'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8ad2ef1d-3d35-5999-a2bd-05c72b9f3912
+		summarizeBy: none
+		sourceColumn: F1 Score
+
+	column 'Average Precision'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 64ece6c7-4632-5e44-8dda-5cd98a2e7dc7
+		summarizeBy: none
+		sourceColumn: Average Precision
+
+	column Precision
+		dataType: double
+		formatString: 0.00%
+		lineageTag: baac0443-2596-5195-a78e-cdb2c74105f3
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.00%
+		lineageTag: aecf2810-8562-5a32-be91-660cfd808357
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column 'Locked Threshold'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 87675101-b482-5101-9955-aa7b57c09653
+		summarizeBy: none
+		sourceColumn: Locked Threshold
+
+	column 'Test Records'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 52d53c49-4bb9-522a-8435-0b20078dcd5a
+		summarizeBy: none
+		sourceColumn: Test Records
+
+	partition 'Reorder Held-out Test' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [#"Selected Model" = text, #"Accuracy" = number, #"F1 Score" = number, #"Average Precision" = number, #"Precision" = number, #"Recall" = number, #"Locked Threshold" = number, #"Test Records" = number], {
+				        {"XGBoost", 0.8770821100775673, 0.432555817105357, 0.41095198938205857, 0.403459747172322, 0.4661746617466175, 0.7370116114616394, 64718}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Test Records", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

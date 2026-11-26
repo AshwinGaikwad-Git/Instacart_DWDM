@@ -1,0 +1,49 @@
+/// Independent XGBoost test confusion counts, reconciled to results/classification/test_predictions.csv.
+table 'Reorder Test Outcomes'
+	lineageTag: 5955838d-afd9-5dc5-b5e3-dc8ba7515f6d
+
+	measure 'Reorder True Negatives' = CALCULATE(CALCULATE(SUM('Reorder Test Outcomes'[Records]), 'Reorder Test Outcomes'[Outcome] = "Correct non-reorders"), REMOVEFILTERS('Reorder Test Outcomes'))
+		formatString: #,0
+		lineageTag: 8f12ab88-d833-5ec8-bab3-8c6093846e14
+
+	measure 'Reorder False Positives' = CALCULATE(CALCULATE(SUM('Reorder Test Outcomes'[Records]), 'Reorder Test Outcomes'[Outcome] = "False positives"), REMOVEFILTERS('Reorder Test Outcomes'))
+		formatString: #,0
+		lineageTag: 88a82086-b437-5f0c-8932-b5fa543dfebe
+
+	measure 'Reorder False Negatives' = CALCULATE(CALCULATE(SUM('Reorder Test Outcomes'[Records]), 'Reorder Test Outcomes'[Outcome] = "False negatives"), REMOVEFILTERS('Reorder Test Outcomes'))
+		formatString: #,0
+		lineageTag: 9847ff2c-6f2c-500e-886c-7783cb409a20
+
+	measure 'Reorder True Positives' = CALCULATE(CALCULATE(SUM('Reorder Test Outcomes'[Records]), 'Reorder Test Outcomes'[Outcome] = "Correct reorders"), REMOVEFILTERS('Reorder Test Outcomes'))
+		formatString: #,0
+		lineageTag: 08b7f8f4-6e2a-5377-bb15-a1728ba4714f
+
+	column Outcome
+		dataType: string
+		lineageTag: 7188e223-f4f6-5df2-9118-fad57d338d24
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column Records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8b38e246-0c7f-5ad4-ae8d-b4592d491486
+		summarizeBy: none
+		sourceColumn: Records
+
+	partition 'Reorder Test Outcomes' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [#"Outcome" = text, #"Records" = number], {
+				        {"Correct non-reorders", 53731},
+				        {"False positives", 4483},
+				        {"False negatives", 3472},
+				        {"Correct reorders", 3032}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Records", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

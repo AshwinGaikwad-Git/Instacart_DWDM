@@ -1,0 +1,61 @@
+/// Snapshot of results/comparison/clustering_comparison.csv.
+table 'Clustering Evaluation'
+	lineageTag: 319ce842-fb5f-4e1a-a4f1-4ed05b267481
+
+	column Algorithm
+		dataType: string
+		lineageTag: ec4bca51-cce5-4da3-ac39-006e456a1036
+		summarizeBy: none
+		sourceColumn: Algorithm
+
+	column Clusters
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cdb444b-c02d-4fbf-98a7-6b70542e2a4d
+		summarizeBy: none
+		sourceColumn: Clusters
+
+	column 'Noise Percent'
+		dataType: double
+		formatString: 0.0
+		lineageTag: edecf115-411c-42c5-ae46-ae7d0965253c
+		summarizeBy: none
+		sourceColumn: Noise_Percent
+
+	column Silhouette
+		dataType: double
+		formatString: 0.000
+		lineageTag: 34c386e0-7f06-42df-a0a2-cfbd8feaf732
+		summarizeBy: none
+		sourceColumn: Silhouette
+
+	column Davies-Bouldin
+		dataType: double
+		formatString: 0.000
+		lineageTag: c3e72e8f-dae6-49a8-8a5e-c8cf5e344ed0
+		summarizeBy: none
+		sourceColumn: Davies_Bouldin
+
+	column Calinski-Harabasz
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f77fc451-e7f1-48d4-87a1-5218cdb8da7b
+		summarizeBy: none
+		sourceColumn: Calinski_Harabasz
+
+	partition 'Clustering Evaluation' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [Algorithm = text, Clusters = number, Noise_Percent = number, Silhouette = number, Davies_Bouldin = number, Calinski_Harabasz = number], {
+				        {"K-Means", 2, 0.0, 0.2927425039684753, 1.2640819732490851, 1600.649483224053},
+				        {"Hierarchical", 2, 0.0, 0.25822962885451406, 1.3899594378119748, 1361.7654162552897},
+				        {"DBSCAN", 2, 29.1, 0.2946972563550294, 0.6397986794579092, 33.72204523253185},
+				        {"GMM", 3, 0.0, 0.2272059910745862, 1.549597856269721, 944.0110689867599}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Clusters", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Instacart_Retail_Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a328da95-4950-407b-8436-9cf93104aa6e"
+  }
+}

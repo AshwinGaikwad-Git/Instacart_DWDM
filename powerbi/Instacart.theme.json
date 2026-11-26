@@ -1,0 +1,13 @@
+{
+  "name": "Instacart Retail Intelligence",
+  "dataColors": ["#007F82", "#142C45", "#4BA9A5", "#486780", "#76C7BD", "#758595"],
+  "background": "#F3F6F8",
+  "foreground": "#142C45",
+  "tableAccent": "#007F82",
+  "textClasses": {
+    "label": {"fontFace": "Segoe UI", "fontSize": 11, "color": "#486076"},
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 15, "color": "#142C45"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#142C45"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 38, "color": "#142C45"}
+  }
+}

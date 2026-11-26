@@ -1,0 +1,46 @@
+/// Validation comparison, four metrics from results/classification/validation_comparison.csv.
+table 'Reorder Validation Results'
+	lineageTag: 2c363f6a-350b-533b-a135-138e6f49a3ed
+
+	column Model
+		dataType: string
+		lineageTag: 5bfc847b-b209-5bb8-a5c8-e3aebb11d2d1
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Metric
+		dataType: string
+		lineageTag: 2ca53ef4-83c2-5524-bdb1-74029df6739b
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Score
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b8b477d4-091b-5801-90ca-be5e8df46b84
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition 'Reorder Validation Results' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [#"Model" = text, #"Metric" = text, #"Score" = number], {
+				        {"Logistic Regression", "Precision", 0.35166595472020507},
+				        {"Logistic Regression", "Recall", 0.5239459029435163},
+				        {"Logistic Regression", "F1-score", 0.42085756278356445},
+				        {"Logistic Regression", "Average precision", 0.38855780029662307},
+				        {"Random Forest", "Precision", 0.36601527403414197},
+				        {"Random Forest", "Recall", 0.5185361972951472},
+				        {"Random Forest", "F1-score", 0.42912634143129896},
+				        {"Random Forest", "Average precision", 0.3929060145154765},
+				        {"XGBoost", "Precision", 0.4090530408219939},
+				        {"XGBoost", "Recall", 0.46873508353221954},
+				        {"XGBoost", "F1-score", 0.43686512938385114},
+				        {"XGBoost", "Average precision", 0.4072965025728157}
+				    })
+				in
+				    Rows
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,46 @@
+/// Ten-run mean frequent-itemset mining benchmark from benchmark_results.csv. Counts reconciled to both algorithms.
+table 'Basket Algorithm Benchmark'
+	lineageTag: 00eb3f00-0216-5eb1-85a9-15c04b57eb9a
+
+	measure 'Basket Frequent Itemsets' = CALCULATE(MAX('Basket Algorithm Benchmark'[Frequent Itemsets]), REMOVEFILTERS('Basket Algorithm Benchmark'))
+		formatString: #,0
+		lineageTag: 80b26b57-c219-5242-b710-641513e869ac
+
+	measure 'Basket FP-Growth Speedup' = VAR AprioriMean = CALCULATE(CALCULATE(MAX('Basket Algorithm Benchmark'[Mean Seconds]), 'Basket Algorithm Benchmark'[Algorithm] = "Apriori"), REMOVEFILTERS('Basket Algorithm Benchmark')) VAR FPMean = CALCULATE(CALCULATE(MAX('Basket Algorithm Benchmark'[Mean Seconds]), 'Basket Algorithm Benchmark'[Algorithm] = "FP-Growth"), REMOVEFILTERS('Basket Algorithm Benchmark')) RETURN DIVIDE(AprioriMean, FPMean)
+		formatString: 0.00"?"
+		lineageTag: b37cc2cf-4e26-5337-b7c6-48b2fe085a96
+
+	column Algorithm
+		dataType: string
+		lineageTag: a1b23bd2-c693-5de3-8783-856867b690bf
+		summarizeBy: none
+		sourceColumn: Algorithm
+
+	column 'Mean Seconds'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 608c3b50-627d-5c4b-adc9-e1f38e7a7d0f
+		summarizeBy: none
+		sourceColumn: Mean Seconds
+
+	column 'Frequent Itemsets'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7c4df58d-1bd8-5257-848e-6b0bb4d028e8
+		summarizeBy: none
+		sourceColumn: Frequent Itemsets
+
+	partition 'Basket Algorithm Benchmark' = m
+		mode: import
+		source =
+				let
+				    Rows = #table(type table [#"Algorithm" = text, #"Mean Seconds" = number, #"Frequent Itemsets" = number], {
+				        {"Apriori", 0.2366436700001941, 400},
+				        {"FP-Growth", 0.0399048799990851, 400}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Frequent Itemsets", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

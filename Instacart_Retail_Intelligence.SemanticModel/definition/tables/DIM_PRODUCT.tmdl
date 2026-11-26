@@ -1,0 +1,70 @@
+table DIM_PRODUCT
+	lineageTag: ee5d1482-4dce-4bd2-9c49-af76d5192cba
+
+	column PRODUCT_ID
+		dataType: double
+		lineageTag: b1ca2c43-43c3-4d17-a1fb-5447bbca312d
+		summarizeBy: count
+		sourceColumn: PRODUCT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCT_NAME
+		dataType: string
+		lineageTag: 34c8f26f-6da3-4597-b1e5-3dfcc71298c7
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column AISLE_ID
+		dataType: double
+		lineageTag: 11ea67f6-e634-4b4a-b61e-31f732da6db3
+		summarizeBy: count
+		sourceColumn: AISLE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AISLE_NAME
+		dataType: string
+		lineageTag: ff4405dc-6ce5-4159-afcb-06ddb0de37f1
+		summarizeBy: none
+		sourceColumn: AISLE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTMENT_ID
+		dataType: double
+		lineageTag: 5aa5e3b7-df53-461a-9eb0-f0181472d9fc
+		summarizeBy: count
+		sourceColumn: DEPARTMENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEPARTMENT_NAME
+		dataType: string
+		lineageTag: 84de5d07-a328-4670-a716-1165998161a6
+		summarizeBy: none
+		sourceColumn: DEPARTMENT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_PRODUCT = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("SJTHWWX-NH00348.snowflakecomputing.com","COMPUTE_WH",[Implementation="2.0"]),
+				    INSTACART_JURY_DW_Database = Source{[Name="INSTACART_JURY_DW",Kind="Database"]}[Data],
+				    DW_Schema = INSTACART_JURY_DW_Database{[Name="DW",Kind="Schema"]}[Data],
+				    DIM_PRODUCT_Table = DW_Schema{[Name="DIM_PRODUCT",Kind="Table"]}[Data]
+				in
+				    DIM_PRODUCT_Table
+
+	annotation PBI_ResultType = Table
+

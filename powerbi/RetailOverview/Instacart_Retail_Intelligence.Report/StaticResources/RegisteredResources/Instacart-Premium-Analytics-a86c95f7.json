@@ -1,0 +1,40 @@
+{
+  "name": "Instacart-Premium-Analytics-a86c95f7.json",
+  "dataColors": [
+    "#00A6A6",
+    "#4385F5",
+    "#8068D8",
+    "#101D35",
+    "#52C7C0",
+    "#94A8CE"
+  ],
+  "background": "#F3F6FB",
+  "foreground": "#101D35",
+  "tableAccent": "#00A6A6",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#425574"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 18,
+      "color": "#101D35"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#101D35"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 40,
+      "color": "#101D35"
+    }
+  },
+  "firstLevelElements": "#101D35",
+  "secondLevelElements": "#425574",
+  "thirdLevelElements": "#DDE6F2",
+  "secondaryBackground": "#FFFFFF"
+}
